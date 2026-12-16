@@ -7,9 +7,10 @@
   <meta name="description" content="Explore Khalil Center’s full staff directory by location, clinical focus, language, and type of care.">
   <title>Staff Directory · Khalil Center</title>
   <link rel="icon" type="image/png" href="assets/khalil-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=profile-pages">
   <script defer src="data/staff-directory.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="shared.js?v=profile-pages"></script>
+  <script defer src="app.js?v=profile-pages"></script>
 </head>
 <body>
   <a class="skip" href="#directory">Skip to staff</a>
@@ -91,11 +92,5 @@
     <p>Independent directory preview. Provider details and appointments are managed by Khalil Center.</p>
     <a href="https://khalilcenter.com/staff">Official staff directory <span data-icon="out" aria-hidden="true"></span></a>
   </footer>
-  <dialog id="profile-dialog" aria-labelledby="profile-title">
-    <div class="drawer">
-      <div class="drawer-tools"><button type="button" class="drawer-close icon-button" id="close-profile" aria-label="Close profile" autofocus><span data-icon="close" aria-hidden="true"></span></button></div>
-      <div id="profile-body"></div>
-    </div>
-  </dialog>
 </body>
 </html>

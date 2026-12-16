@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111f39">
+  <meta name="description" content="Staff profiles from Khalil Center’s public directory.">
+  <title>Staff profile · Khalil Center</title>
+  <link rel="icon" type="image/png" href="assets/khalil-icon.png">
+  <link rel="stylesheet" href="styles.css?v=profile-pages">
+  <link rel="stylesheet" href="profile.css?v=profile-pages">
+  <script defer src="data/staff-directory.js"></script>
+  <script defer src="shared.js?v=profile-pages"></script>
+  <script defer src="profile.js?v=profile-pages"></script>
+</head>
+<body class="profile-page">
+  <a class="skip" href="#profile">Skip to profile</a>
+  <header class="masthead">
+    <div class="frame nav">
+      <a class="brand" href="https://khalilcenter.com/" aria-label="Khalil Center homepage">
+        <img src="assets/khalil-mark.svg" alt="" width="38" height="38">
+        <span class="brand-type"><span>Khalil Center</span><small>A Zakat Foundation project</small></span>
+      </a>
+      <div class="nav-links"><a class="nav-directory profile-nav-directory" href="index.html#directory">Staff directory</a></div>
+    </div>
+  </header>
+  <main class="frame profile-main">
+    <nav class="profile-trail" aria-label="Breadcrumb">
+      <a href="index.html#directory" id="profile-back"><span data-icon="left" aria-hidden="true"></span> Back to the directory</a>
+    </nav>
+    <div id="profile">
+      <div class="profile-loading" aria-hidden="true"><svg class="orbit-loader" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="25" pathLength="100"/>
+          <path d="M32 24v16m-8-8h16"/>
+        </svg></div>
+      <noscript><p>Enable JavaScript to view this profile, or visit <a href="https://khalilcenter.com/staff">Khalil Center’s official staff directory</a>.</p></noscript>
+    </div>
+  </main>
+  <footer class="frame footer">
+    <a class="brand" href="https://khalilcenter.com/">
+      <img src="assets/khalil-mark.svg" alt="" width="38" height="38">
+      <span class="brand-type"><span>Khalil Center</span><small>A Zakat Foundation project</small></span>
+    </a>
+    <p>Independent directory. Appointments are managed by Khalil Center.</p>
+    <a href="https://khalilcenter.com/staff">Official staff directory <span data-icon="out" aria-hidden="true"></span></a>
+  </footer>
+</body>
+</html>
