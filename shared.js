@@ -35,20 +35,26 @@ function escapeHTML(text) {
   ));
 }
 
-function fallbackClass(person) {
-  const gender = person.gender.toLowerCase();
-  return ["female", "male"].includes(gender) ? gender : "unspecified";
-}
-
 function portrait(person, eager = false, profilePage = false) {
-  const avatar = `<div class="portrait avatar ${fallbackClass(person)}" aria-hidden="true"${person.image ? " hidden" : ""}><span class="shoulders"></span><span class="clothing"></span><span class="head"></span></div>`;
+  const gender = person.gender?.toLowerCase();
+  const avatarArtwork = {
+    female: "assets/avatars/navy-hijab.svg",
+    male: "assets/avatars/navy-thobe-kufi.svg",
+  }[gender];
+  const hidden = person.image ? " hidden" : "";
+  const avatar = avatarArtwork
+    ? `<img class="portrait avatar" src="${avatarArtwork}" width="440" height="510" alt="" decoding="async"${hidden}>`
+    : `<svg class="portrait avatar" viewBox="0 0 440 510" aria-hidden="true"${hidden}>
+        <path fill="#355476" d="M53 442c10-96 67-154 167-154s157 58 167 154c-47 30-105 44-167 44S100 472 53 442Z"/>
+        <path fill="#c69475" d="M155 171c0-49 27-86 65-86s65 37 65 86v51c0 42-30 77-65 77s-65-35-65-77Z"/>
+      </svg>`;
   if (!person.image) return avatar;
   const src = profilePage ? `assets/profile-portraits/${encodeURIComponent(person.slug)}.webp` : person.image;
   return `<img class="portrait" src="${escapeHTML(src)}" width="${profilePage ? 820 : 960}" height="${profilePage ? 950 : 720}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async">${avatar}`;
 }
 
 function listenForImageErrors(container) {
-  for (const img of container.querySelectorAll("img.portrait")) {
+  for (const img of container.querySelectorAll("img.portrait:not(.avatar)")) {
     const showAvatar = () => {
       img.hidden = true;
       img.nextElementSibling.hidden = false;

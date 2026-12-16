@@ -137,17 +137,7 @@ h1 em{font-weight:400;color:var(--gold)}
 .footer>a:last-child{margin-left:auto;display:flex;gap:6px;align-items:center}
 .footer svg{width:14px;height:14px}
 
-.avatar{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 48%,#ead19a 0 24%,transparent 24.4%),linear-gradient(145deg,#a9b7be,#dce1dd)}
-.avatar::before,.avatar::after{content:"";position:absolute;inset:9% 25% 0;border:1px solid #f7edd97d;border-radius:50% 50% 1% 1% / 44% 44% 1% 1%}
-.avatar::after{inset:5% 20% 0}
-.avatar span{position:absolute;left:50%;transform:translateX(-50%);display:block}
-.avatar .shoulders{bottom:-13%;width:57%;height:59%;background:#263c53;border-radius:52% 52% 0 0}
-.avatar .head{top:31%;width:19%;height:36%;border-radius:48% 48% 46% 46%;background:linear-gradient(110deg,#c59163,#e6b889)}
-.avatar.female .clothing{top:22%;width:36%;height:63%;border-radius:49% 49% 42% 24%;background:#293c52;transform:translateX(-50%) rotate(-6deg)}
-.avatar.male .clothing{top:24%;width:20%;height:16%;background:#e9dcc1;border-radius:48% 48% 22% 22%;z-index:1}
-.avatar.male .head{top:29%}
-.avatar.unspecified .head{background:#a4aeb1}
-.avatar.unspecified .clothing{display:none}
+.card-visual .avatar{object-position:center 58%;padding:9px 12px 6px}
 
 @keyframes appear{from{opacity:0}to{opacity:1}}
 ::view-transition-old(results),::view-transition-new(results){animation-duration:180ms;animation-timing-function:var(--ease)}

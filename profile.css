@@ -136,9 +136,7 @@
 .person-information { animation: person-arrive 400ms 170ms var(--ease) both; }
 .person-photo[data-loading] img { visibility: hidden; }
 .person-photo .avatar {
-  width: 92%;
-  mask-image: radial-gradient(ellipse at 52% 54%, #000 30%, #000d 50%, transparent 71%);
-  opacity: .94;
+  width: min(96%, 465px);
 }
 @keyframes person-arrive {
   from { opacity: .34; transform: translateY(7px); }
