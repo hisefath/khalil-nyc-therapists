@@ -64,6 +64,11 @@ function escapeHTML(text) {
 
 const bySlug = new Map(staffDirectory.map(person => [person.slug, person]));
 const textKey = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const searchText = new Map(staffDirectory.map(person => [person.slug, textKey([
+  person.name, person.role, person.summary, ...person.locations, person.profile.office,
+  ...person.profile.biography, ...person.profile.categories,
+  ...person.profile.sections.flatMap(section => section.items),
+].join(" "))]));
 const facetValue = (key, value) => key === "languages" ? value.split(" (")[0] : value;
 const filterValues = key => [...new Set(staffDirectory.flatMap(person => person[key].map(value => facetValue(key, value))))].sort();
 
@@ -139,7 +144,7 @@ function render({ append = false, keepLimit = false } = {}) {
   const filters = Object.entries(state.filters).filter(([, value]) => value !== "");
   const results = staffDirectory.filter(person => {
     if (state.savedOnly && !state.saved.has(person.slug)) return false;
-    const searchable = textKey([person.name, person.role, person.summary, ...person.locations, ...person.focus, ...person.care, ...person.languages, ...(person.people ?? [])].join(" "));
+    const searchable = searchText.get(person.slug);
     return query.every(word => searchable.includes(word)) &&
       filters.every(([key, value]) => person[key].some(option => facetValue(key, option) === value));
   });
@@ -198,12 +203,14 @@ function clearFilters() {
 function showProfile(person, button) {
   opener = button;
   activeProfile = person;
-  const sections = [
-    ["Clinical focus", person.focus],
-    ["Type of care", person.care],
-    ["Languages", person.languages],
-    ["Who they work with", person.people ?? []],
-  ].filter(([, items]) => items.length);
+  const profile = person.profile;
+  const location = profile.office || person.locations.join(" · ");
+  const contactLinks = profile.emails.map(email =>
+    `<a href="mailto:${escapeHTML(email)}">${escapeHTML(email)}</a>`
+  );
+  if (profile.phone) {
+    contactLinks.push(`<a href="${escapeHTML(profile.phone.href)}">${escapeHTML(profile.phone.label)}</a>`);
+  }
 
   const body = document.querySelector("#profile-body");
   body.innerHTML = `
@@ -211,12 +218,18 @@ function showProfile(person, button) {
     <div class="drawer-copy">
       <p class="role">${escapeHTML(person.role)}</p>
       <h2 id="profile-title">${escapeHTML(person.name)}</h2>
-      ${person.locations.length ? `<p class="location">${icon("pin")} ${escapeHTML(person.locations.join(" · "))}</p>` : ""}
-      ${person.bio ? `<p>${escapeHTML(person.bio)}</p>` : ""}
-      ${sections.map(([title, items]) => `<section><h3>${title}</h3>${tags(items)}</section>`).join("")}
+      ${location ? `<p class="location">${icon("pin")} ${profile.office ? "Office: " : "Listed region: "}${escapeHTML(location)}</p>` : ""}
+      ${profile.availability ? `<p class="profile-availability">${escapeHTML(profile.availability)}</p>` : ""}
+      ${contactLinks.length ? `<section class="profile-contact"><h3>Contact</h3><ul>${contactLinks.map(link => `<li>${link}</li>`).join("")}</ul></section>` : ""}
+      <section class="profile-bio">
+        <h3>Biography</h3>
+        ${profile.biography.map(paragraph => `<p>${escapeHTML(paragraph)}</p>`).join("")}
+      </section>
+      ${profile.sections.map(({ label, items }) => `<section><h3>${escapeHTML(label)}</h3>${tags(items)}</section>`).join("")}
+      ${profile.categories.length ? `<details class="profile-categories"><summary>Official directory categories</summary>${tags(profile.categories)}</details>` : ""}
       <div class="drawer-links">
-        <a class="button gold" href="https://khalilcenter.com/request-appointment">Request an appointment ${icon("out")}</a>
-        <a class="button outline" href="${escapeHTML(person.source)}">Official profile ${icon("out")}</a>
+        ${profile.availability ? "" : `<a class="button gold" href="https://khalilcenter.com/request-appointment">Request an appointment ${icon("out")}</a>`}
+        <a class="button outline" href="${escapeHTML(person.source)}">Read the official profile ${icon("out")}</a>
       </div>
     </div>`;
   listenForImageErrors(body);
@@ -255,7 +268,13 @@ savedToggle.addEventListener("click", () => {
 });
 grid.addEventListener("click", event => {
   const button = event.target.closest("button");
-  if (!button) return;
+  if (!button) {
+    const profileButton = event.target.closest(".card")?.querySelector("[data-profile]");
+    if (profileButton && !window.getSelection()?.toString()) {
+      showProfile(bySlug.get(profileButton.dataset.profile), profileButton);
+    }
+    return;
+  }
   if (button.hasAttribute("data-empty-action")) {
     if (!state.saved.size) state.savedOnly = false;
     clearFilters();
