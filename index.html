@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111f39">
+  <meta name="description" content="Explore Khalil Center’s full staff directory by location, clinical focus, language, and type of care.">
+  <title>Staff Directory · Khalil Center</title>
+  <link rel="icon" type="image/png" href="assets/khalil-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/staff-directory.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to staff</a>
+  <header class="masthead">
+    <div class="frame nav">
+      <a class="brand" href="https://khalilcenter.com/" aria-label="Khalil Center homepage">
+        <img src="assets/khalil-mark.svg" alt="" width="38" height="38">
+        <span class="brand-type"><span>Khalil Center</span><small>A Zakat Foundation project</small></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-directory" href="#directory">Staff directory</a>
+        <button class="saved-toggle" id="show-saved" type="button" aria-pressed="false"><span data-icon="bookmark" aria-hidden="true"></span><span class="saved-label">Saved</span><span class="saved-count" id="saved-count" hidden>0</span></button>
+        <a class="button gold nav-appointment" href="https://khalilcenter.com/request-appointment">Request an appointment <span data-icon="out" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <svg class="masjid" viewBox="0 0 520 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="masjid-line baseline" pathLength="1" d="M13 200H507"/>
+            <path class="masjid-line structure" pathLength="1" d="M104 200V136H387V200M135 136C135 100 185 68 246 68C308 68 357 100 357 136M246 68V51M419 200V106A17 17 0 0 1 453 106V200M436 89V70"/>
+            <path class="masjid-line doors" pathLength="1" d="M151 200V188A17 17 0 0 1 185 188V200M229 200V179A17 17 0 0 1 263 179V200M307 200V188A17 17 0 0 1 341 188V200"/>
+            <circle class="masjid-accent" cx="246" cy="47" r="3.5"/>
+          </g>
+          <g class="masjid-accent" fill="currentColor">
+            <path d="M386 29a14 14 0 0 0 20 18 15 15 0 1 1-20-18Z"/>
+            <path d="m112 89 1.7 3.5 3.6 1.5-3.6 1.4L112 99l-1.7-3.6-3.6-1.4 3.6-1.5ZM439 35l1 2.6 2.5 1.4-2.5 1-1 2.5-1.3-2.5-2.7-1 2.7-1.4Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="spark" aria-hidden="true">✦</span> KHALIL CENTER STAFF DIRECTORY</div>
+          <h1 id="hero-title">Find care that<br><em>honors your faith.</em></h1>
+          <p>Meet the people at Khalil Center and find care by location, specialty, language, or type of therapy.</p>
+          <a class="button gold" href="#directory">Explore the directory <span data-icon="down" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="directory frame" id="directory" aria-labelledby="directory-title">
+      <div class="directory-heading">
+        <h2 id="directory-title">Meet the team</h2>
+      </div>
+      <div class="filters" aria-label="Filter staff">
+        <label class="searchbox"><span data-icon="search" aria-hidden="true"></span><span class="sr-only">Search staff</span><input id="search" type="search" placeholder="Search name or specialty…" autocomplete="off"></label>
+        <div class="facets" id="facets"></div>
+      </div>
+      <div class="result-bar">
+        <div class="result-summary">
+          <p id="result-count" role="status" aria-live="polite"></p>
+          <div class="quick-filters" id="quick-filters" aria-label="Common specialties"></div>
+        </div>
+        <div class="result-controls">
+          <button id="reset" class="text-button" type="button" hidden>Clear filters</button>
+          <div class="segmented" role="group" aria-label="Directory view">
+            <button id="grid-view" type="button" aria-label="Grid view" aria-pressed="true"><span data-icon="grid" aria-hidden="true"></span></button>
+            <button id="list-view" type="button" aria-label="List view" aria-pressed="false"><span data-icon="list" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="profiles" id="profiles"></div>
+      <div class="more-row"><button id="load-more" type="button" class="button outline" hidden>Show more profiles</button></div>
+      <noscript><p>Enable JavaScript to browse this directory, or visit <a href="https://khalilcenter.com/staff">Khalil Center’s staff directory</a>.</p></noscript>
+    </section>
+    <section class="frame" aria-labelledby="visit-title">
+      <div class="visit">
+        <div><p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> KHALIL CENTER</p><h2 id="visit-title">Ready to reach out?</h2><p>Contact Khalil Center for availability, appointment options, and fees.</p></div>
+        <a class="button gold" href="https://khalilcenter.com/request-appointment">Request an appointment <span data-icon="out" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <a class="brand" href="https://khalilcenter.com/" aria-label="Khalil Center homepage">
+        <img src="assets/khalil-mark.svg" alt="" width="38" height="38">
+        <span class="brand-type"><span>Khalil Center</span><small>A Zakat Foundation project</small></span>
+      </a>
+    <p>Independent directory preview. Provider details and appointments are managed by Khalil Center.</p>
+    <a href="https://khalilcenter.com/staff">Official staff directory <span data-icon="out" aria-hidden="true"></span></a>
+  </footer>
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <div class="drawer"><button type="button" class="drawer-close icon-button" id="close-profile" aria-label="Close profile" autofocus><span data-icon="close" aria-hidden="true"></span></button><div id="profile-body"></div></div>
+  </dialog>
+</body>
+</html>
